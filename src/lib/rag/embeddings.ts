@@ -61,7 +61,7 @@ export async function embedTexts(texts: string[], opts?: { model?: string }): Pr
   if (process.env.OPENAI_API_KEY) {
     return embedWithOpenAI(texts, opts?.model as OpenAIEmbeddingModel);
   }
-  throw new Error('No embedding provider configured. Set GOOGLE_GENAI_API_KEY to use Gemini (preferred).');
+  throw new Error('No embedding provider configured. Groq (currently configured) does not provide an embedding API. Set GOOGLE_GENAI_API_KEY to use Gemini (preferred) for RAG features.');
 }
 
 export async function embedQuery(text: string, opts?: { model?: string }): Promise<number[]> {

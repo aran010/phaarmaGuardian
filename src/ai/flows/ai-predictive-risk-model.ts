@@ -5,8 +5,8 @@
  * - predictiveRiskModel - A function that analyzes patient data to predict risks.
  */
 
-import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import { ai } from '@/ai/genkit';
+import { z } from 'genkit';
 import type { PredictiveRiskInput, PredictiveRiskOutput } from '@/lib/types';
 
 const PredictiveRiskInputSchema = z.object({
@@ -26,8 +26,8 @@ const PredictiveRiskOutputSchema = z.object({
 
 const prompt = ai.definePrompt({
     name: 'predictiveRiskPrompt',
-    input: {schema: PredictiveRiskInputSchema},
-    output: {schema: PredictiveRiskOutputSchema},
+    input: { schema: PredictiveRiskInputSchema },
+    output: { schema: PredictiveRiskOutputSchema },
     prompt: `You are an AI clinical decision support system. Your task is to analyze patient clinical data and predict the risk of hospital readmission and post-discharge complications.
 
 Patient Data:
@@ -42,18 +42,20 @@ Based on your analysis:
 3.  List the primary 'riskFactors' and briefly explain their impact.
 4.  Provide actionable 'recommendations' for the healthcare provider to mitigate these risks.
 5.  Write a brief 'summary' of the patient's overall risk profile.
+
+You MUST return a valid JSON object matching the defined schema. Ensure all multi-line strings are properly escaped as "\\n".
 `,
 });
 
 const predictiveRiskModelFlow = ai.defineFlow(
     {
-    name: 'predictiveRiskModelFlow',
-    inputSchema: PredictiveRiskInputSchema,
-    outputSchema: PredictiveRiskOutputSchema,
+        name: 'predictiveRiskModelFlow',
+        inputSchema: PredictiveRiskInputSchema,
+        outputSchema: PredictiveRiskOutputSchema,
     },
     async (flowInput) => {
-    const {output} = await prompt(flowInput);
-    return output!;
+        const { output } = await prompt(flowInput);
+        return output!;
     }
 );
 

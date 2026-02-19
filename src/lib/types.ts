@@ -1,10 +1,10 @@
-import { DoctorProfile } from './types';
+// Genomic Record and Portal Types
 
 export type UserRole = 'patient' | 'employee';
 
 export type User = {
   id: string;
-  name:string;
+  name: string;
   email: string;
   role: UserRole;
   healthProfile?: HealthProfile;
@@ -29,7 +29,7 @@ export type HospitalReview = {
 };
 
 export type Appointment = {
-  id:string;
+  id: string;
   doctorName: string;
   patientName: string;
   date: string;
@@ -80,10 +80,10 @@ export type ChatMessage = {
 }
 
 export type WearableData = {
-    steps: number;
-    heartRate: number;
-    calories: number;
-    activeMinutes: number;
+  steps: number;
+  heartRate: number;
+  calories: number;
+  activeMinutes: number;
 }
 
 export type HealthProfile = {
@@ -142,39 +142,39 @@ export interface ScheduleAppointmentOutput {
 }
 
 export interface LabReportAnalysisInput {
-    reportImage: string;
+  reportImage: string;
 }
 
 export type LabReportMetric = {
-    metric: string;
-    value: string;
-    normalRange: string;
-    interpretation: "High" | "Low" | "Normal" | "Borderline High" | "Borderline Low" | "N/A";
-    explanation?: string;
-    possibleCauses?: string;
-    healthImplications?: string;
-    recommendedActions?: string;
-    recommendedDepartment?: string;
+  metric: string;
+  value: string;
+  normalRange: string;
+  interpretation: "High" | "Low" | "Normal" | "Borderline High" | "Borderline Low" | "N/A";
+  explanation?: string;
+  possibleCauses?: string;
+  healthImplications?: string;
+  recommendedActions?: string;
+  recommendedDepartment?: string;
 };
 
 export interface LabReportAnalysisOutput {
-    overallSummary: string;
-    keyMetrics: LabReportMetric[];
-    disclaimer: string;
+  overallSummary: string;
+  keyMetrics: LabReportMetric[];
+  disclaimer: string;
 }
 
 export interface MedicationInteractionInput {
-    medications: string[];
+  medications: string[];
 }
 
 export interface MedicationInteractionOutput {
-    summary: string;
-    interactions: Array<{
-        medications: string[];
-        severity: 'Minor' | 'Moderate' | 'Major';
-        description: string;
-    }>;
-    disclaimer: string;
+  summary: string;
+  interactions: Array<{
+    medications: string[];
+    severity: 'Minor' | 'Moderate' | 'Major';
+    description: string;
+  }>;
+  disclaimer: string;
 }
 
 export interface QueueManagementInput {
@@ -208,11 +208,11 @@ export interface ImagingDiagnosisOutput {
 }
 
 export type ImagingReport = {
-    id: string;
-    userId: string;
-    imageUrl: string;
-    analysis: ImagingDiagnosisOutput;
-    createdAt: string;
+  id: string;
+  userId: string;
+  imageUrl: string;
+  analysis: ImagingDiagnosisOutput;
+  createdAt: string;
 }
 
 export interface FitnessCoachOutput {
@@ -291,4 +291,31 @@ export type DoctorProfile = {
   publications: Array<{ title: string; journal: string; year: string; }>;
   awards: Array<{ name: string; year: string; }>;
   personalStatement: string;
+};
+
+export type GenomicRecordVariant = {
+  rsid: string;
+  gene: string;
+  star: string;
+};
+
+export type GenomicVCFRecord = {
+  id: string;
+  date: string;
+  fileName: string;
+  drug: string;
+  gene: string;
+  riskLevel: string;
+  riskSeverity: 'low' | 'moderate' | 'high' | 'critical';
+  phenotype: string;
+  diplotype: string;
+  variants: GenomicRecordVariant[];
+};
+
+export type PatientGenomicRecord = {
+  id: string;
+  patientName: string;
+  patientId: string;
+  lastAnalysisDate: string;
+  records: GenomicVCFRecord[];
 };

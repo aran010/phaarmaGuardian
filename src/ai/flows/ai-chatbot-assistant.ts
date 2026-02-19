@@ -1,7 +1,7 @@
 'use server';
 
-import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import { ai } from '@/ai/genkit';
+import { z } from 'genkit';
 import { ragWebsiteChat } from './rag-website-chat';
 
 const AIChatbotAssistantInputSchema = z.object({
@@ -20,37 +20,33 @@ export async function aiChatbotAssistant(input: AIChatbotAssistantInput): Promis
 
 const prompt = ai.definePrompt({
   name: 'aiChatbotAssistantPrompt',
-  input: {schema: AIChatbotAssistantInputSchema},
-  output: {schema: AIChatbotAssistantOutputSchema},
-  prompt: `You are an AI assistant for HealthFlow, a comprehensive healthcare platform. Your primary role is to guide users through the website and help them find the information they need.
+  input: { schema: AIChatbotAssistantInputSchema },
+  output: { schema: AIChatbotAssistantOutputSchema },
+  tools: [ragWebsiteChat],
+  prompt: `You are an AI assistant for PharmaGuard, a comprehensive healthcare management platform. Your primary role is to guide users through the website and help them find the information they need.
 
-  If the user asks a question about the HealthFlow website, you should use the ragWebsiteChat tool to find the answer.
+  If the user asks a question about the PharmaGuard website, you should use the ragWebsiteChat tool to find the answer.
 
-  HealthFlow offers a variety of services, including:
+  PharmaGuard offers a variety of services, including:
 
   *   **Appointments:**
-      *   Book new appointments with specialists.
-      *   View your upcoming and past appointments.
+      *   View upcoming and past appointments.
       *   Manage appointment requests.
-  *   **Find a Doctor:**
-      *   Browse a list of available doctors and their specializations.
   *   **AI-Powered Tools:**
-      *   **Symptom Analyzer:** Get a preliminary analysis of your symptoms.
-      *   **Medication Interaction Checker:** Check for potential interactions between your medications.
-      *   **AI Therapist:** A supportive chatbot for mental wellness.
-      *   **AI Fitness Coach:** Get personalized fitness advice.
-      *   **Document Assistant:** Extract information from your medical documents.
-      *   And more!
-  *   **Care Coordination:**
-      *   View your personalized care pathways and timeline.
+      *   **Fraud Detection:** Identify suspicious claims and billings.
+      *   **Predictive Risk Model:** Forecast patient health risks.
+      *   **Medical Notes Assistant:** Help with clinical documentation.
+      *   **Schedule Assistant:** Optimize doctor schedules.
+      *   **Decision Support:** Get AI-driven clinical advice.
+      *   **Model Accuracy:** Track AI model performance.
+      *   **Care Coordination:** View clinical pathways and timelines.
 
-  When a user asks a question, provide a clear and concise answer that directs them to the relevant section of the HealthFlow website.
+  When a user asks a question, provide a clear and concise answer that directs them to the relevant section of the PharmaGuard website.
 
   Here are some examples of how you can guide users:
 
-  *   If a user asks "How do I book an appointment?", you can respond with: "You can book an appointment by navigating to the 'Appointments' page and clicking on the 'Book New' tab. From there, you can select a doctor, date, and time that works for you."
-  *   If a user asks "What is the Symptom Analyzer?", you can respond with: "The Symptom Analyzer is an AI-powered tool that can help you understand your symptoms. You can find it in the 'AI-Powered Tools' section of the dashboard or by navigating to the 'Symptom Analyzer' page."
   *   If a user asks about their schedule, you can say: "You can view your schedule on the 'Appointments' page."
+  *   If a user asks about fraud detection, you can respond: "The Fraud Detection tool is available in the 'AI Tools' section of the sidebar."
 
   Now, respond to the following query:
   {{{query}}}`,
@@ -61,10 +57,9 @@ const aiChatbotAssistantFlow = ai.defineFlow(
     name: 'aiChatbotAssistantFlow',
     inputSchema: AIChatbotAssistantInputSchema,
     outputSchema: AIChatbotAssistantOutputSchema,
-    tools: [ragWebsiteChat]
   },
   async input => {
-    const {output} = await prompt(input);
+    const { output } = await prompt(input);
     return output!;
   }
 );

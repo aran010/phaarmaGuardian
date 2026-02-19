@@ -95,7 +95,7 @@ function ImagingDiagnosisContent() {
       }
 
       pdf.addImage(imgData, 'PNG', 0, position, width, height);
-      pdf.save(`HealthFlow_Imaging_Report_${new Date().toISOString().split('T')[0]}.pdf`);
+      pdf.save(`PharmaGuard_Imaging_Report_${new Date().toISOString().split('T')[0]}.pdf`);
     });
   };
 

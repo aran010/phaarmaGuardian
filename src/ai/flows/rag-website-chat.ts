@@ -22,9 +22,17 @@ const RAGWebsiteChatOutputSchema = z.object({
 });
 export type RAGWebsiteChatOutput = z.infer<typeof RAGWebsiteChatOutputSchema>;
 
-export async function ragWebsiteChat(input: RAGWebsiteChatInput): Promise<RAGWebsiteChatOutput> {
-  return ragWebsiteChatFlow(input);
-}
+export const ragWebsiteChat = ai.defineTool(
+  {
+    name: 'ragWebsiteChat',
+    description: 'Search the PharmaGuard website for information to answer user questions.',
+    inputSchema: RAGWebsiteChatInputSchema,
+    outputSchema: RAGWebsiteChatOutputSchema,
+  },
+  async (input) => {
+    return ragWebsiteChatFlow(input);
+  }
+);
 
 const ragWebsiteChatFlow = ai.defineFlow(
   {
@@ -54,7 +62,7 @@ const ragWebsiteChatFlow = ai.defineFlow(
     const model = process.env.GROQ_MODEL || 'llama-3.1-8b-instant';
 
     const system = [
-      'You are a helpful AI assistant for the HealthFlow website.',
+      'You are a helpful AI assistant for the PharmaGuard website.',
       'Answer the user\'s question based on the provided context from the website.',
       'If the answer is not present in the context, say you do not know.',
     ].join(' ');

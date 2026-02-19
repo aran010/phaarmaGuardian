@@ -8,11 +8,9 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 import type { ImagingDiagnosisInput, ImagingDiagnosisOutput } from '@/lib/types';
-import { gemini15Pro } from '@genkit-ai/googleai';
 
-// Detect whether the Google GenAI API key is available so we can gracefully
-// degrade instead of throwing runtime errors in local/dev environments.
-const HAS_GENAI_KEY = !!process.env.GOOGLE_GENAI_API_KEY;
+// Detect whether the Groq API key is available
+const HAS_GROQ_KEY = !!process.env.GROQ_API_KEY;
 
 const ImagingDiagnosisInputSchema = z.object({
     image: z
@@ -59,6 +57,8 @@ If the image appears to be a Retinal Fundus scan or an eye image, you must speci
 5.  You MUST include the following 'disclaimer': "This AI-generated analysis is for informational purposes only and is NOT a substitute for a professional diagnosis from a qualified radiologist or physician. Please consult with your healthcare provider to review these findings."
 
 If the image does not appear to be a medical scan or is unclear, state that in the summary and observations, and set the department to "General Practice".
+
+You MUST return a valid JSON object matching the defined schema. Ensure all multi-line strings are properly escaped.
 `,
 });
 
@@ -69,9 +69,8 @@ const generateHeatmapFlow = ai.defineFlow(
         outputSchema: z.string(),
     },
     async (flowInput) => {
-        // If no key, skip invoking the model. The caller will handle undefined heatmap
-        // by omitting it from the report.
-        if (!HAS_GENAI_KEY) {
+        // Groq doesn't support the same simulated heatmap generation yet.
+        if (!HAS_GROQ_KEY) {
             // Returning an empty transparent PNG data URI as a benign placeholder.
             // Consumers can treat empty string as \"no heatmap\".
             return '';
@@ -79,7 +78,7 @@ const generateHeatmapFlow = ai.defineFlow(
 
         try {
             const result: any = await ai.generate({
-                model: gemini15Pro,
+                model: 'groq/llama-3.2-11b-vision-preview',
                 prompt: [
                     { media: { url: flowInput.image } },
                     { text: 'Based on the provided medical image (like an X-ray or CT scan), generate a simulated Grad-CAM heatmap. The heatmap should be a plausible visualization of where an AI might focus its attention to make a diagnosis. Overlay this heatmap onto the original image. The heatmap should use a color scale from yellow (low attention) to red (high attention) and be semi-transparent.' },
@@ -141,7 +140,7 @@ const diagnoseImageFlow = ai.defineFlow(
         });
 
         // If no API key configured, return a graceful fallback immediately.
-        if (!HAS_GENAI_KEY) {
+        if (!HAS_GROQ_KEY) {
             return fallback();
         }
 

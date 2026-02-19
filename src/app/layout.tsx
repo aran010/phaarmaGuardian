@@ -6,8 +6,8 @@ import './globals.css';
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
 export const metadata: Metadata = {
-  title: 'HealthFlow',
-  description: 'A full-featured healthcare web platform.',
+  title: 'PharmaGuard | Laboratory & Diagnostic Intelligence',
+  description: 'Enterprise-grade pharmacogenomics and diagnostic management platform for laboratories.',
 };
 
 export default function RootLayout({

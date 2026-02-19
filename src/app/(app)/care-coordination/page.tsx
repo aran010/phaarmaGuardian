@@ -27,7 +27,7 @@ export default function CareCoordinationPage() {
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
       <Card className="lg:col-span-2">
         <CardHeader>
-          <CardTitle>Real-Time Care Coordination</CardTitle>
+          <CardTitle>Sample Logistics & Tracking Workflow</CardTitle>
         </CardHeader>
         <CardContent>
           <CareTimeline patientId={patientId} />
@@ -37,7 +37,7 @@ export default function CareCoordinationPage() {
       <div className="space-y-4">
         <Card>
           <CardHeader>
-            <CardTitle>Care Pathways</CardTitle>
+            <CardTitle>Diagnostic Protocols</CardTitle>
           </CardHeader>
           <CardContent>
             {loading && !overridePathways ? (

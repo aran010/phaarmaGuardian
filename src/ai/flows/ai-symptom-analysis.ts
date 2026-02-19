@@ -7,11 +7,11 @@
  * - AnalyzeSymptomsOutput - The return type for the analyzeSymptoms function.
  */
 
-import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import { ai } from '@/ai/genkit';
+import { z } from 'genkit';
 
 // Graceful degradation if no API key is configured
-const HAS_GENAI_KEY = !!process.env.GOOGLE_GENAI_API_KEY;
+const HAS_GROQ_KEY = !!process.env.GROQ_API_KEY;
 
 const AnalyzeSymptomsInputSchema = z.object({
   symptoms: z.string().describe("Detailed notes on the patient's symptoms."),
@@ -34,8 +34,8 @@ export async function analyzeSymptoms(input: AnalyzeSymptomsInput): Promise<Anal
 
 const prompt = ai.definePrompt({
   name: 'analyzeSymptomsPrompt',
-  input: {schema: AnalyzeSymptomsInputSchema},
-  output: {schema: AnalyzeSymptomsOutputSchema},
+  input: { schema: AnalyzeSymptomsInputSchema },
+  output: { schema: AnalyzeSymptomsOutputSchema },
   prompt: `You are an AI diagnostic assistant. Your role is to help a physician formulate a differential diagnosis based on patient information. Analyze the provided symptoms, medical history, and demographics to identify potential medical conditions.
 
 Patient Information:
@@ -46,7 +46,10 @@ Patient Information:
 Based on your analysis:
 1. Provide a list of 'possibleConditions' that could explain the symptoms.
 2. Provide your 'confidenceLevels' for each condition.
-3. You MUST include the following 'disclaimer': "This analysis is AI-generated and for informational purposes only. It is not a substitute for professional medical judgment. All diagnoses must be confirmed by a qualified healthcare provider."`,
+3. You MUST include the following 'disclaimer': "This analysis is AI-generated and for informational purposes only. It is not a substitute for professional medical judgment. All diagnoses must be confirmed by a qualified healthcare provider."
+
+You MUST return a valid JSON object matching the defined schema. Ensure all multi-line strings are properly escaped as "\\n".
+`,
 });
 
 const analyzeSymptomsFlow = ai.defineFlow(
@@ -66,10 +69,10 @@ const analyzeSymptomsFlow = ai.defineFlow(
       usingFallback: true,
     });
 
-    if (!HAS_GENAI_KEY) return fallback();
+    if (!HAS_GROQ_KEY) return fallback();
 
     try {
-      const {output} = await prompt(input);
+      const { output } = await prompt(input);
       if (!output) return fallback();
       return { ...output, usingFallback: false };
     } catch {

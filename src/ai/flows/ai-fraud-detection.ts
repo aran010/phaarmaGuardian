@@ -5,8 +5,8 @@
  * - fraudDetection - A function that handles the fraud detection analysis.
  */
 
-import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import { ai } from '@/ai/genkit';
+import { z } from 'genkit';
 import type { FraudDetectionInput, FraudDetectionOutput } from '@/lib/types';
 
 const FraudDetectionInputSchema = z.object({
@@ -23,8 +23,8 @@ const FraudDetectionOutputSchema = z.object({
 
 const prompt = ai.definePrompt({
     name: 'fraudDetectionPrompt',
-    input: {schema: FraudDetectionInputSchema},
-    output: {schema: FraudDetectionOutputSchema},
+    input: { schema: FraudDetectionInputSchema },
+    output: { schema: FraudDetectionOutputSchema },
     prompt: `You are an expert in healthcare fraud detection. Analyze the provided {{{dataType}}} data for any signs of fraudulent activity.
 
 Data:
@@ -40,18 +40,21 @@ Look for common red flags such as:
 - Prescription patterns like "doctor shopping" for controlled substances.
 - Mismatched patient information, provider details, or dates.
 
-Based on your analysis, determine if the activity is suspicious, provide a risk score (0-100), list the specific reasons for your conclusion, and give a brief summary. If no fraud is detected, state that clearly.`,
+Based on your analysis, determine if the activity is suspicious, provide a risk score (0-100), list the specific reasons for your conclusion, and give a brief summary. If no fraud is detected, state that clearly.
+
+You MUST return a valid JSON object matching the defined schema. Ensure all multi-line strings are properly escaped.
+`,
 });
 
 const fraudDetectionFlow = ai.defineFlow(
     {
-    name: 'fraudDetectionFlow',
-    inputSchema: FraudDetectionInputSchema,
-    outputSchema: FraudDetectionOutputSchema,
+        name: 'fraudDetectionFlow',
+        inputSchema: FraudDetectionInputSchema,
+        outputSchema: FraudDetectionOutputSchema,
     },
     async (flowInput) => {
-    const {output} = await prompt(flowInput);
-    return output!;
+        const { output } = await prompt(flowInput);
+        return output!;
     }
 );
 

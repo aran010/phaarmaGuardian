@@ -25,13 +25,13 @@ export default function Chatbot() {
 
   useEffect(() => {
     if (scrollAreaRef.current) {
-        // A bit of a hack to scroll to the bottom.
-        setTimeout(() => {
-            const viewport = scrollAreaRef.current?.querySelector('div[data-radix-scroll-area-viewport]');
-            if (viewport) {
-                viewport.scrollTop = viewport.scrollHeight;
-            }
-        }, 100);
+      // A bit of a hack to scroll to the bottom.
+      setTimeout(() => {
+        const viewport = scrollAreaRef.current?.querySelector('div[data-radix-scroll-area-viewport]');
+        if (viewport) {
+          viewport.scrollTop = viewport.scrollHeight;
+        }
+      }, 100);
     }
   }, [messages]);
 
@@ -62,19 +62,19 @@ export default function Chatbot() {
 
   return (
     <>
-    <Sheet open={isOpen} onOpenChange={setIsOpen}>
+      <Sheet open={isOpen} onOpenChange={setIsOpen}>
         <SheetTrigger asChild>
-            <Button variant="default" size="icon" className="fixed bottom-6 right-6 h-16 w-16 rounded-full shadow-2xl z-40">
-                <MessageSquarePlus className="h-8 w-8" />
-            </Button>
+          <Button variant="default" size="icon" className="fixed bottom-6 right-6 h-16 w-16 rounded-full shadow-2xl z-40">
+            <MessageSquarePlus className="h-8 w-8" />
+          </Button>
         </SheetTrigger>
         <SheetContent className="flex flex-col p-0">
           <SheetHeader className="p-6 pb-2">
             <SheetTitle className="flex items-center gap-2">
-                <Bot /> AI Assistant
+              <Bot /> AI Assistant
             </SheetTitle>
             <SheetDescription>
-              Ask me anything about HealthFlow!
+              Ask me anything about PharmaGuard!
             </SheetDescription>
           </SheetHeader>
           <ScrollArea className="flex-1 px-6" ref={scrollAreaRef}>
@@ -89,7 +89,7 @@ export default function Chatbot() {
                 >
                   {message.role === 'assistant' && (
                     <Avatar className="h-8 w-8">
-                        <AvatarFallback><Bot /></AvatarFallback>
+                      <AvatarFallback><Bot /></AvatarFallback>
                     </Avatar>
                   )}
                   <div
@@ -104,22 +104,22 @@ export default function Chatbot() {
                   </div>
                   {message.role === 'user' && (
                     <Avatar className="h-8 w-8">
-                        <AvatarFallback><User /></AvatarFallback>
+                      <AvatarFallback><User /></AvatarFallback>
                     </Avatar>
                   )}
                 </div>
               ))}
-               {isLoading && (
-                    <div className="flex items-start gap-3 justify-start">
-                        <Avatar className="h-8 w-8">
-                            <AvatarFallback><Bot /></AvatarFallback>
-                        </Avatar>
-                        <div className="bg-muted rounded-lg px-4 py-2 text-sm flex items-center">
-                            <Loader2 className="h-4 w-4 animate-spin mr-2" />
-                            Thinking...
-                        </div>
-                    </div>
-                )}
+              {isLoading && (
+                <div className="flex items-start gap-3 justify-start">
+                  <Avatar className="h-8 w-8">
+                    <AvatarFallback><Bot /></AvatarFallback>
+                  </Avatar>
+                  <div className="bg-muted rounded-lg px-4 py-2 text-sm flex items-center">
+                    <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                    Thinking...
+                  </div>
+                </div>
+              )}
             </div>
           </ScrollArea>
           <div className="border-t p-4 bg-background">
