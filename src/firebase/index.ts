@@ -18,8 +18,9 @@ export function initializeFirebase() {
       firebaseApp = initializeApp();
     } catch (e) {
       // Only warn in production because it's normal to use the firebaseConfig to initialize
-      // during development
-      if (process.env.NODE_ENV === "production") {
+      // during development. We also skip the warning during the build phase.
+      const isBuild = process.env.NEXT_PHASE === 'phase-production-build';
+      if (process.env.NODE_ENV === "production" && !isBuild) {
         console.warn('Automatic initialization failed. Falling back to firebase config object.', e);
       }
       firebaseApp = initializeApp(firebaseConfig);
